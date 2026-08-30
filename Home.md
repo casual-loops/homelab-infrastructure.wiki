@@ -6,13 +6,13 @@ The repository itself contains the sanitized infrastructure configuration, diagr
 
 ## Wiki Sections
 
-### Change Log
+### [Change Log](https://github.com/myles-portfolio/homelab-infrastructure/wiki/Change-Log)
 Sanitized record of completed infrastructure, monitoring, security, maintenance, and configuration changes.
 
-### Roadmap
+### [Roadmap](https://github.com/myles-portfolio/homelab-infrastructure/wiki/Roadmap)
 High-level infrastructure priorities, planned improvements, and future implementation work.
 
-### Operations Notes
+### [Operations Notes](https://github.com/myles-portfolio/homelab-infrastructure/wiki/Operations-Notes)
 Operational procedures, maintenance observations, troubleshooting outcomes, and recurring administrative notes that are useful to retain but do not warrant dedicated repository documentation.
 
 ## Repository
