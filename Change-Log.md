@@ -8,6 +8,20 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ### August 30, 2026
 
+**Enabled trusted HTTPS for Pi-hole administration**
+
+Configured the Pi-hole administrative interface to use a trusted ACME-issued certificate with DNS-based validation, without exposing the management interface to the public Internet.
+
+Validation:
+
+- Confirmed the internal Pi-hole management hostname resolves to the correct private address.
+- Confirmed the browser trusts the HTTPS certificate with no certificate warning.
+- Configured automated certificate renewal through ACME DNS validation.
+- Confirmed renewed certificates are automatically deployed and `pihole-FTL` reloads successfully.
+- Verified the certificate served on port 443 matches the configured management hostname.
+- Configured HTTP requests to redirect automatically to HTTPS.
+- Confirmed Pi-hole remained healthy after certificate renewal and service reload.
+
 **Corrected recurring networking service failure on authentication host**
 
 Removed an unused DHCPv6 interface configuration that caused `networking.service` to time out during startup even though the host uses static IPv4 connectivity.
