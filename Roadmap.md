@@ -1,92 +1,167 @@
 # Roadmap
 
-This roadmap tracks planned improvements to the homelab environment at a high level.
+This page tracks the current direction and major planned improvements for the homelab environment.
 
-Detailed implementation work may be tracked in repository issues, project documentation, or supporting notes. This page is intended to show direction, priorities, and current focus areas.
+Detailed implementation procedures, architecture, configuration, and runbooks remain in the repository. Individual work items may be tracked through GitHub issues where additional implementation detail is useful.
 
-## Current Priorities
+## In Progress
 
 ### Monitoring and Observability
 
-- Continue expanding Checkmk coverage across infrastructure hosts and services.
-- Refine alert thresholds to reduce false positives while preserving actionable notifications.
-- Add monitoring for remaining containers and supporting services.
-- Continue documenting service-specific monitoring decisions and exceptions.
+Checkmk Community is the primary infrastructure and service-state monitoring platform, alongside Prometheus for time-series metrics and Grafana for visualization.
 
-### Backup and Recovery
+Current priorities:
 
-- Validate backup coverage for all critical containers, virtual machines, and configuration data.
-- Confirm recovery procedures for core infrastructure services.
-- Document restoration validation for critical workloads.
-- Review retention and backup scheduling as storage requirements evolve.
+- Onboard the personal knowledge and RAG backend.
+- Validate Linux, filesystem, PostgreSQL, and application-level service monitoring.
+- Observe real notification volume and tune noisy or transient conditions where evidence justifies it.
+- Validate recovery, acknowledgement, and scheduled-downtime notification behavior.
+- Continue adding application-level checks where they provide meaningful operational evidence.
+- Revisit the Proxmox special-agent integration after a compatible platform or Checkmk update.
+- Use SNMP for future network devices where supported.
+- Evaluate Alertmanager only for Prometheus-owned metric conditions that justify a separate notification path.
 
-### RAG and Personal Knowledge Infrastructure
+### Backup Verification and Restore Testing
 
-- Complete ingestion workflow for the knowledge vault.
-- Finalize static networking and infrastructure inventory for the RAG container.
-- Add Checkmk monitoring.
-- Validate backup coverage for application data and database state.
-- Continue development of the public sanitized implementation repository.
+Backup coverage is organized by workload rather than treating every guest as equivalent.
 
-### Infrastructure Documentation
+Current priorities:
 
-- Continue improving architecture and service documentation.
-- Keep repository documentation synchronized with material infrastructure changes.
-- Maintain the sanitized public change log.
-- Document recurring maintenance and recovery procedures where they provide reusable value.
+- Periodically verify that backups remain recoverable.
+- Document restore procedures for critical workloads.
+- Distinguish VM, container, application, database, and dataset recovery.
+- Review workload-specific backup modes and retention as services change.
+- Identify externally mounted datasets requiring separate protection.
+- Add the personal knowledge and RAG environment to appropriate scheduled backup coverage.
+- Validate recovery of the RAG environment.
+- Keep source Markdown protection independent from rebuildable database and index data.
 
-## Planned Improvements
+### Personal Knowledge and RAG Infrastructure
 
-### Network and Security
+Continue development of the self-hosted personal knowledge platform.
 
-- Continue reviewing segmentation and service exposure.
-- Reduce unnecessary network services and protocols where practical.
-- Review firewall policy as additional services are deployed.
-- Maintain secure administrative access paths.
+Current priorities:
 
-### Automation
+- Complete vault ingestion workflows.
+- Complete monitoring integration.
+- Implement scheduled backup coverage.
+- Validate restore procedures.
+- Continue development of the sanitized public implementation repository.
+- Maintain separation between synchronized source content and rebuildable derived data.
 
-- Expand repeatable infrastructure maintenance procedures.
-- Identify opportunities for configuration automation.
-- Improve consistency of deployment and validation workflows.
-- Continue building reusable scripts where automation provides clear operational value.
+## Planned
 
-### Home Assistant
+### Secure Remote Access
 
-- Continue refining infrastructure and environmental monitoring.
-- Add useful operational insights without overloading the primary dashboard.
-- Maintain configuration documentation for integrations that materially affect infrastructure behavior.
+Deploy encrypted remote access to internal homelab services without unnecessary inbound WAN exposure.
+
+Goals:
+
+- Avoid router port forwarding where practical.
+- Preserve predictable internal DNS behavior.
+- Document administrative access paths.
+- Maintain a straightforward local-only fallback.
+
+### Dedicated Reverse Proxy
+
+Move reverse-proxy and TLS termination responsibilities into a dedicated workload.
+
+Goals:
+
+- Improve service isolation.
+- Centralize certificate handling.
+- Simplify routing for multiple services.
+- Reduce coupling between application lifecycle and ingress services.
+
+### Certificate Expiration Monitoring
+
+Add certificate expiration monitoring through the existing monitoring stack.
+
+Goals:
+
+- Detect approaching expiration before service impact.
+- Establish useful alert thresholds.
+- Document notification and escalation behavior.
+
+### SSH Hardening
+
+Continue hardening administrative SSH access across supported Linux systems.
+
+Goals:
+
+- Prefer key-based authentication.
+- Reduce unnecessary password-based administrative access.
+- Reduce direct root access where practical.
+- Preserve documented recovery access before enforcing stricter controls.
+
+### UPS and Power Event Notifications
+
+Expand monitoring of infrastructure power conditions.
+
+Goals:
+
+- Notify on utility power loss.
+- Detect degraded UPS conditions.
+- Notify when automated shutdown behavior is triggered.
+- Validate the complete notification path.
+
+### Automatic Recovery After Power Restoration
+
+Evaluate unattended infrastructure recovery following a complete power outage.
+
+Goals:
+
+- Confirm host firmware power-restore behavior.
+- Define service startup dependencies.
+- Ensure foundational services become available before dependent workloads.
+- Validate recovery through controlled testing.
+
+### Expanded Backup Coverage
+
+Improve protection for large, unique, or externally mounted datasets that are not adequately covered by normal guest backups.
+
+Goals:
+
+- Prioritize data that is expensive or impossible to recreate.
+- Identify bind mounts and external datasets excluded from guest backups.
+- Review storage capacity implications.
+- Add an independent recovery destination where practical.
+- Avoid treating replaceable application data as equivalent to unique user data.
 
 ## Future Exploration
 
-The following areas are candidates for future work but are not current commitments:
+Potential future work includes:
 
-- Prometheus and Grafana for deeper metrics analysis
 - Additional infrastructure automation
 - Centralized logging
-- Improved configuration management
-- Expanded service availability monitoring
+- Configuration management
 - Additional network segmentation
-- High availability where justified by workload requirements
+- Deeper Prometheus and Grafana integration
+- High availability where workload requirements justify the added complexity
 
-## Completed Milestones
+## Continuous Improvement
 
-Completed work is recorded in the [[Change Log]] rather than duplicated here.
+The following practices are ongoing:
 
-Major completed milestones include:
+- Reconcile live infrastructure inventory before maintenance.
+- Maintain application-specific runbooks.
+- Validate applications after operating-system and application updates.
+- Remove temporary rollback artifacts after successful validation.
+- Review storage utilization and thin-provisioning risk.
+- Test restoration of critical workloads periodically.
+- Review alert quality and eliminate noisy or redundant notification paths.
+- Sanitize configuration examples before publication.
+- Keep public documentation synchronized with material architecture changes.
 
-- Proxmox-based homelab foundation
-- Home Assistant deployment and dashboard refinement
-- Vaultwarden deployment
-- Checkmk monitoring implementation
-- SMTP notification path for infrastructure alerts
-- SMB backup and storage monitoring
-- Initial personal RAG infrastructure
-- Public sanitized infrastructure documentation
+## Completed Work
+
+Completed infrastructure milestones and operational changes are recorded in the [[Change Log]].
+
+Detailed technical documentation remains in the main repository.
 
 ## Roadmap Principles
 
-Priorities should generally favor:
+Priorities generally favor:
 
 1. Reliability
 2. Recoverability
@@ -96,4 +171,4 @@ Priorities should generally favor:
 6. Automation
 7. New functionality
 
-New services should not significantly increase operational complexity without providing a clear benefit.
+New services should provide a clear operational or learning benefit relative to the complexity they introduce.
