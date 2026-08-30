@@ -1,0 +1,124 @@
+# Change Log
+
+This page records sanitized operational and infrastructure changes for the homelab environment.
+
+Entries focus on what changed, why it changed, and how the result was validated. Sensitive details such as credentials, private addressing, tokens, and unnecessary internal identifiers are intentionally excluded.
+
+## 2026
+
+### August 30, 2026
+
+**Corrected recurring networking service failure on authentication host**
+
+Removed an unused DHCPv6 interface configuration that caused `networking.service` to time out during startup even though the host uses static IPv4 connectivity.
+
+Validation:
+
+- Confirmed the host had no routed IPv6 configuration.
+- Removed the unnecessary DHCPv6 stanza.
+- Cleared the stale systemd failure state.
+- Confirmed `networking.service` returned `Result=success`.
+- Confirmed Checkmk returned the host to OK status.
+- Final validation will occur during the next normal reboot.
+
+### August 25, 2026
+
+**Adjusted Checkmk notification behavior for scheduled SMB backup activity**
+
+Configured notification timing so expected service interruptions during the scheduled SMB backup window do not generate unnecessary notifications.
+
+Validation:
+
+- Confirmed the applicable notification period rule.
+- Activated Checkmk changes.
+- Verified expected monitoring behavior remained intact outside the maintenance window.
+
+### August 23, 2026
+
+**Configured SMTP relay for Proxmox notifications**
+
+Configured authenticated SMTP relay for Proxmox system mail so infrastructure notifications can be delivered through the designated homelab monitoring mail path.
+
+Validation:
+
+- Confirmed SMTP relay authentication.
+- Verified successful outbound delivery.
+- Cleared previously deferred local mail queue items.
+- Confirmed infrastructure mail routing behavior.
+
+**Refined Checkmk monitoring for Proxmox host services**
+
+Adjusted Checkmk service discovery and monitoring rules for Proxmox host interfaces, SMART health, time synchronization, and related host services.
+
+Validation:
+
+- Removed or disabled irrelevant discovered services.
+- Confirmed SMART checks report healthy physical disks.
+- Confirmed NTP monitoring remains OK.
+- Verified affected hosts returned to healthy monitoring state.
+
+### August 20, 2026
+
+**Expanded Checkmk host monitoring configuration**
+
+Continued refinement of Checkmk service discovery and rule configuration for the primary Proxmox host and associated services.
+
+Validation:
+
+- Resolved false-positive CRIT services.
+- Confirmed intended services remain monitored.
+- Verified affected service checks returned to OK.
+
+### August 19, 2026
+
+**Selected Checkmk as the primary infrastructure monitoring platform**
+
+Documented the plan to use Checkmk for infrastructure monitoring while retaining Prometheus as a possible complementary platform for metrics-focused workloads.
+
+Initial scope includes:
+
+- Proxmox host monitoring
+- Linux service monitoring
+- Storage and SMART health
+- Network service checks
+- Home Assistant monitoring
+- RAG infrastructure monitoring
+
+### August 16, 2026
+
+**Updated Home Assistant operational dashboard**
+
+Refined the Home Assistant dashboard layout and monitoring presentation, including climate, energy, battery, sensor, and infrastructure-related information.
+
+Validation:
+
+- Confirmed dashboard rendering.
+- Verified configured entities and cards.
+- Retained the resulting dashboard configuration as the current preferred layout.
+
+### August 12, 2026
+
+**Configured reverse proxy trust for Home Assistant**
+
+Updated Home Assistant HTTP configuration to trust the reverse proxy network and proxy host.
+
+Validation:
+
+- Restarted Home Assistant.
+- Confirmed successful operation through the reverse proxy.
+
+## Change Log Guidance
+
+Add entries when a change materially affects:
+
+- Infrastructure architecture
+- Monitoring
+- Networking
+- Identity or authentication
+- Security
+- Backup or recovery
+- Host or container configuration
+- Core service deployment
+- Operational procedures
+
+Routine package updates do not need individual entries unless they resolve an issue, introduce a meaningful change, or affect the documented architecture.
