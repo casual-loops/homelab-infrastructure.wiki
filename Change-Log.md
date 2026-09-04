@@ -6,6 +6,53 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### September 3, 2026
+
+**Deployed dedicated Nginx reverse proxy with centralized wildcard TLS**
+
+Created a dedicated unprivileged Debian container to provide centralized reverse-proxy routing and TLS termination for internal homelab web services.
+
+Implementation:
+
+- Deployed a lightweight Nginx reverse-proxy container with dedicated static addressing.
+- Configured a non-root administrative account using Ed25519 key-based SSH authentication.
+- Disabled password-based SSH authentication and remote root password login after validating key-based access.
+- Removed an unnecessary local mail service to reduce the container's listening services.
+- Installed and registered the Checkmk Linux agent using TLS.
+- Issued a wildcard certificate covering the primary domain and first-level subdomains using ACME DNS challenge validation.
+- Stored DNS provider credentials and certificate private-key material outside source control.
+- Configured Nginx for hostname-based routing and centralized TLS termination.
+- Migrated the Checkmk web interface as the first production service behind the reverse proxy.
+- Updated local DNS so the Checkmk service name resolves to the reverse proxy rather than directly to the backend.
+- Removed a stale host-level DNS entry that caused duplicate A records during post-migration validation.
+
+Validation:
+
+- Confirmed Nginx configuration passed syntax validation.
+- Confirmed Nginx listens on HTTP and HTTPS.
+- Confirmed the wildcard certificate is trusted and contains the expected domain coverage.
+- Validated reverse-proxy routing before DNS cutover by forcing a client request to the proxy while preserving the production hostname.
+- Confirmed normal Checkmk web access after DNS cutover.
+- Confirmed Pi-hole returns only the reverse-proxy destination for the migrated hostname.
+- Confirmed the Checkmk DNS active check returned to OK after removal of the stale DNS entry.
+- Confirmed the reverse-proxy host and discovered services report healthy state in Checkmk.
+
+Remaining work:
+
+- Add the reverse-proxy container to scheduled Proxmox backup coverage and validate a successful backup.
+- Configure and test automated wildcard certificate renewal.
+- Configure automatic Nginx reload after successful certificate renewal.
+- Add certificate-expiration monitoring in Checkmk.
+- Migrate the Pi-hole administration interface through the reverse proxy.
+- Migrate the Proxmox management interface after additional soak time.
+- Review LVM thin-pool auto-extension protection separately.
+
+Rollback:
+
+- Restore affected local DNS records to the original backend destinations.
+- Disable the corresponding Nginx site configuration.
+- Return clients to the previously validated direct backend access path.
+
 ### August 30, 2026
 
 **Enabled trusted HTTPS for Pi-hole administration**
