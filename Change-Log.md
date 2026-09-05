@@ -6,6 +6,47 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### September 4, 2026
+
+**Completed centralized Nginx ingress migration for Vaultwarden**
+
+Completed the migration of Vaultwarden to the dedicated Nginx reverse proxy and removed the redundant application-local proxy layer.
+
+Validation:
+
+- Confirmed the service hostname resolves through the centralized reverse proxy.
+- Confirmed Nginx is the sole client-facing HTTPS termination point.
+- Confirmed the centrally managed wildcard certificate is presented correctly.
+- Confirmed Vaultwarden serves only its intended private backend listener.
+- Removed the obsolete application-local proxy from the Docker Compose workload.
+- Confirmed Vaultwarden browser access, authentication, and synchronization remain functional.
+- Updated the public maintenance documentation to reflect the final architecture.
+
+**Completed secure remote access deployment through Tailscale**
+
+Completed the dedicated Tailscale subnet-router implementation for encrypted remote access to approved homelab services without inbound WAN port forwarding.
+
+Validation:
+
+- Confirmed trusted remote clients can reach approved private administrative services.
+- Confirmed private application access works through the existing split-DNS and Nginx HTTPS path.
+- Confirmed Proxmox administration remains separate from the reverse-proxy ingress model.
+- Confirmed explicit access controls prevent access to selected non-approved paths.
+- Confirmed remote DNS behavior supports the same private service names used on the local network.
+- Confirmed the subnet-router workload is monitored and included in scheduled backup coverage.
+
+**Expanded scheduled backup coverage for infrastructure and development workloads**
+
+Added newer infrastructure and application workloads to the existing workload-specific Proxmox backup schedule.
+
+Validation:
+
+- Added the dedicated reverse-proxy workload to the core infrastructure backup policy.
+- Added the personal knowledge and RAG workload to the development backup policy.
+- Preserved the existing staggered backup schedule and retention configuration.
+- Confirmed both workloads are now included in scheduled backup coverage.
+- Controlled restore testing remains separate follow-up work.
+
 ### September 3, 2026
 
 **Deployed dedicated Nginx reverse proxy with centralized wildcard TLS**
