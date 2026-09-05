@@ -45,7 +45,7 @@ Validation:
 - Added the personal knowledge and RAG workload to the development backup policy.
 - Preserved the existing staggered backup schedule and retention configuration.
 - Confirmed both workloads are now included in scheduled backup coverage.
-- Controlled restore testing remains separate follow-up work.
+- Perform controlled restore tests rather than treating successful backup creation as proof of recoverability.
 
 ### September 3, 2026
 
