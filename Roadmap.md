@@ -87,7 +87,6 @@ Current priorities:
 - Review backup mode and retention policy by workload.
 - Identify bind mounts, external datasets, and other data excluded from guest-level backups.
 - Confirm authoritative knowledge-vault source data has an independent recovery path.
-- Perform controlled restore tests rather than treating successful backup creation as proof of recoverability.
 
 ### Power and Recovery
 
