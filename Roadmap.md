@@ -2,38 +2,7 @@
 
 This page tracks the current direction and major planned improvements for the homelab environment.
 
-Detailed implementation procedures, architecture, configuration, and runbooks remain in the repository. Individual work items may be tracked through GitHub issues where additional implementation detail is useful.
-
-## Recently Completed
-
-### Centralized Reverse Proxy and TLS
-
-A dedicated Nginx reverse proxy now provides centralized HTTPS termination and hostname-based routing for selected private applications.
-
-Completed work includes:
-
-- Deployed the dedicated reverse-proxy container.
-- Implemented wildcard TLS using ACME DNS challenge validation.
-- Migrated monitoring through the centralized ingress path.
-- Migrated Vaultwarden through the centralized ingress path.
-- Removed the redundant application-local proxy from the Vaultwarden workload.
-- Centralized certificate presentation and private-key responsibility on the reverse proxy.
-- Added the reverse-proxy workload to scheduled core infrastructure backups.
-- Updated networking documentation to use a maintainable Mermaid architecture diagram.
-
-### Secure Remote Access
-
-The initial Tailscale remote-access architecture is complete.
-
-Completed work includes:
-
-- Deployed a dedicated subnet-router workload.
-- Implemented encrypted remote access without inbound WAN port forwarding.
-- Kept administrative access separate from application ingress.
-- Implemented explicit access controls using a deny-by-default model.
-- Validated approved and denied paths from an external network.
-- Integrated split DNS for private service names.
-- Added monitoring and scheduled backup coverage for the remote-access gateway.
+Detailed implementation procedures, architecture, configuration, and runbooks remain in the repository. Completed work is recorded in the Wiki Change Log. Individual work items may be tracked through GitHub issues where additional implementation detail is useful.
 
 ## In Progress
 
@@ -63,6 +32,7 @@ Current priorities:
 - Continue development and documentation of the sanitized public implementation repository.
 - Protect synchronized Markdown source data independently from rebuildable database and index data.
 - Expand application-level monitoring as the API and ingestion services mature.
+- Keep development access LAN-only until a remote-access or publication requirement exists.
 
 ## Planned
 
@@ -98,7 +68,7 @@ Current priorities:
 
 - Redundant Tailscale subnet routing after independent always-on infrastructure becomes available.
 - Additional independent backup storage as hardware and budget permit.
-- Additional private applications behind the centralized reverse proxy where the architecture provides a clear benefit.
+- Publish development applications through centralized ingress only when they are ready for user-facing access.
 - Additional network infrastructure monitoring through SNMP where supported.
 
 ## Continuous Improvement
@@ -108,6 +78,7 @@ The environment will continue to emphasize:
 - reducing unnecessary service exposure
 - separating administrative access from application ingress
 - centralizing shared infrastructure responsibilities
+- keeping development workloads private until there is a real access requirement
 - validating application health rather than only host availability
 - testing denied paths as well as permitted paths
 - documenting recovery boundaries explicitly
