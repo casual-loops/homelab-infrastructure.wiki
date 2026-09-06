@@ -6,6 +6,28 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### September 6, 2026
+
+**Completed centralized service access and exposure hardening**
+
+Completed the service-by-service review of private application ingress, backend exposure, remote access, and LAN-only services.
+
+Validation:
+
+- Confirmed selected private web applications operate through centralized Nginx HTTPS ingress and split DNS.
+- Validated Home Assistant trusted-proxy handling and normal application access after migration.
+- Migrated Grafana to centralized HTTPS and disabled public self-registration.
+- Restricted direct Grafana backend access to the intended ingress path.
+- Removed unnecessary host-level Prometheus exposure while preserving Grafana access through the internal container network.
+- Classified development applications as LAN-only until a publication or remote-access requirement exists.
+- Retained Pi-hole administration on a restricted private management path.
+- Removed unnecessary Samba printer-sharing configuration.
+- Enabled host-level firewall enforcement for the file-services workload.
+- Restricted file-service access to required LAN management, SMB, and monitoring paths.
+- Confirmed authenticated SMB access succeeds from the LAN while non-approved remote access is denied.
+- Disabled unnecessary Pi-hole application-level NTP synchronization in the containerized deployment.
+- Reconciled related GitHub issues and closed the service access-hardening milestone.
+
 ### September 4, 2026
 
 **Completed centralized Nginx ingress migration for Vaultwarden**
