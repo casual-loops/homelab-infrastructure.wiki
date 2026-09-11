@@ -6,6 +6,25 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### September 11, 2026
+
+**Corrected remote access drift and improved infrastructure backup availability**
+
+Reviewed a network-wide connectivity failure, validated the intended private remote-access architecture, and corrected legacy configuration that no longer matched the current homelab design.
+
+Validation:
+
+- Isolated a client connectivity failure to a malfunctioning router traffic-inspection feature while confirming normal WAN, DNS, routing, and monitoring health.
+- Disabled the affected inspection feature and validated recovery of normal client HTTP and HTTPS connectivity.
+- Confirmed all monitored infrastructure returned to a healthy state after network connectivity was restored.
+- Reviewed legacy inbound WAN forwarding associated with the previous Home Assistant ingress design.
+- Validated Home Assistant remote access through the existing Tailscale subnet router and centralized Nginx HTTPS ingress path.
+- Confirmed Tailscale subnet routing, forwarding, source NAT, route approval, and least-privilege access controls were operating as designed.
+- Standardized Home Assistant local and remote application access on the canonical HTTPS endpoint rather than using a direct backend connection.
+- Removed legacy public HTTP and HTTPS port-forwarding rules and disabled unused WAN port-forwarding functionality.
+- Confirmed Home Assistant remained accessible both locally and remotely through the intended private access path after removal of public ingress.
+- Changed a supported file-services container backup from stop mode to snapshot mode to reduce scheduled service interruption while retaining existing backup scope and exclusions.
+
 ### September 6, 2026
 
 **Completed centralized service access and exposure hardening**
