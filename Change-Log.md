@@ -6,6 +6,21 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### September 12, 2026
+
+**Resolved Fileshare snapshot backup failure caused by rclone FUSE mount**
+
+Diagnosed repeated Proxmox backup failures for CT 101 (`fileshare`) that stalled during the guest filesystem freeze phase.
+
+Validation:
+
+- Confirmed the backup hung at `freeze guest filesystem` while the Google Drive `rclone` FUSE mount was active.
+- Verified snapshot backups completed successfully when `rclone-gdrive.service` was stopped.
+- Added a scoped vzdump hook to the Fileshare backup job.
+- The hook stops `rclone-gdrive.service` before backup, verifies `/mnt/google-drive` is unmounted, and restores the service and mount after backup completion or abort.
+- Completed an end-to-end test using the scheduled Fileshare backup job.
+- Confirmed CT 101 remained operational and the Google Drive mount returned successfully after backup.
+
 ### September 11, 2026
 
 **Corrected remote access drift and improved infrastructure backup availability**
