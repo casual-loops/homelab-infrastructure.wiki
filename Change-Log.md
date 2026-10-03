@@ -6,6 +6,104 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### October 3, 2026
+
+**Completed full Proxmox environment maintenance and guest recovery validation**
+
+Completed a full maintenance cycle across the Proxmox host and active infrastructure workloads.
+
+Validation:
+
+- Updated the Proxmox host and rebooted into the newly installed kernel.
+- Confirmed Proxmox storage returned active and healthy after reboot.
+- Confirmed all intended VMs and containers were running after maintenance.
+- Reviewed guest autostart behavior and corrected missing autostart settings for core infrastructure workloads.
+- Updated active Linux guests, including DNS, password management, file services, knowledge and retrieval, monitoring, development, and Checkmk.
+- Confirmed the reverse proxy, secure remote access gateway, and Home Assistant had no pending updates.
+- Confirmed no unexplained failed systemd units remained on the Proxmox host after maintenance.
+- Validated DNS, file services, PostgreSQL, Docker workloads, Home Assistant, and Checkmk after guest recovery.
+
+**Updated Proxmox maintenance guidance after disruptive service restart behavior**
+
+Identified a runbook gap after package-triggered Proxmox service restarts interrupted management access and stopped Linux containers before the planned hypervisor reboot.
+
+Validation:
+
+- Confirmed loss of management access did not indicate that the Proxmox host had actually rebooted.
+- Verified the running kernel remained on the previous version until the planned reboot was completed.
+- Added explicit `uptime -s` and `uname -r` checks to distinguish service interruption from a completed host reboot.
+- Updated the hypervisor runbook to treat broad PVE, LXC, networking, and related service restarts as potentially disruptive.
+- Added guidance to retain a management path that does not depend on local DNS or the reverse proxy during hypervisor or DNS maintenance.
+
+**Corrected Vaultwarden Compose token handling and container network configuration**
+
+Resolved two maintenance findings affecting the Vaultwarden container.
+
+Validation:
+
+- Identified Docker Compose interpolation warnings caused by literal `$` characters in the Argon2 PHC-formatted administrative token.
+- Corrected the Compose representation so the intended hashed token value is passed to Vaultwarden without environment-variable interpolation.
+- Confirmed Vaultwarden no longer reported the administrative token as plain text.
+- Identified repeated DHCPv6 solicitations as the cause of `networking.service` startup timeouts.
+- Confirmed the container retained healthy static IPv4 connectivity while the IPv6 DHCP request remained unresolved.
+- Removed the unnecessary DHCPv6 configuration from the Proxmox guest network definition.
+- Rebooted the container and confirmed `systemctl --failed` returned clean.
+- Confirmed the Vaultwarden container returned healthy after recreation.
+
+**Simplified workstation access to Fileshare while preserving service-account ownership**
+
+Updated Samba access so one interactive credential can be used from the workstation across approved shares without replacing dedicated service identities.
+
+Validation:
+
+- Retained existing `force user` and `force group` behavior for share-level filesystem ownership.
+- Preserved dedicated service identities for backup and machine-to-machine workflows.
+- Added a separate interactive Samba identity for workstation access.
+- Confirmed the workstation could map the approved shares using one SMB credential context.
+- Confirmed all mapped shares remained readable after Fileshare maintenance.
+- Verified Samba service health after package updates.
+
+**Validated knowledge backend and remote access containers after LXC mount-unit warnings**
+
+Reviewed recurring failed systemd mount units reported by Linux containers after reboot.
+
+Validation:
+
+- Confirmed `/dev/mqueue`, `/run/lock`, and `/tmp` existed with expected permissions despite the failed mount-unit state.
+- Confirmed application services remained healthy before clearing any failed state.
+- Cleared stale `dev-mqueue.mount`, `run-lock.mount`, and `tmp.mount` failures only after validating the underlying paths.
+- Confirmed the knowledge backend PostgreSQL cluster remained online and accepted a direct validation query.
+- Confirmed the secure remote access gateway remained operational after clearing stale failed-state entries.
+- Added dedicated maintenance runbooks for the knowledge and retrieval backend and secure remote access gateway.
+
+**Updated Checkmk maintenance and recovery procedures**
+
+Improved scheduled downtime and post-maintenance recovery guidance based on the full environment maintenance window.
+
+Validation:
+
+- Used scheduled Checkmk downtime to suppress expected alerts during maintenance.
+- Added bulk downtime guidance for maintenance affecting multiple monitored hosts.
+- Identified a transient `No route to host` condition that caused one host to temporarily display existing services as vanished.
+- Verified host reachability and Checkmk agent port access before changing discovery state.
+- Forced a fresh Checkmk host check and confirmed the expected services repopulated.
+- Confirmed no discovery cleanup was required.
+- Added guidance to verify connectivity and rerun the host check before removing vanished services after a transient communication failure.
+- Confirmed the Checkmk site and monitored hosts returned to their expected state before ending maintenance downtime.
+
+**Refreshed homelab maintenance documentation and security sanitization**
+
+Updated the public homelab repository to reflect the maintenance findings and new operating guidance.
+
+Validation:
+
+- Updated the Proxmox full-maintenance playbook and workload-specific runbooks.
+- Added sanitized maintenance procedures for the knowledge and retrieval backend and secure remote access gateway.
+- Added a sanitized maintenance record for the October 3, 2026 maintenance window.
+- Corrected stale Wiki links following the repository ownership change.
+- Confirmed documentation updates do not include live credentials, tokens, private keys, private IP addresses, internal hostnames, usernames, guest identifiers, share names, or live remote-access policy details.
+- Opened PR #18 for review before merging the documentation changes to `main`.
+
 ### September 12, 2026
 
 **Resolved Fileshare snapshot backup failure caused by rclone FUSE mount**
