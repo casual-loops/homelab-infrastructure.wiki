@@ -6,6 +6,42 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### November 20, 2026
+
+**Completed full homelab operating-system, application, and hypervisor maintenance**
+
+Maintained the Proxmox environment across one hypervisor, six active Linux containers, and four virtual machines. Reviewed backup availability, package transactions, guest startup configuration, and kernel rollback options before the coordinated host reboot. All ten expected guests recovered.
+
+**Platform and service updates**
+
+* Updated Proxmox VE Manager to 9.2.32 and booted into the updated 7.0.14-30 kernel.
+* Applied supported Debian and Ubuntu OS updates, including updated kernels for applicable virtual machines.
+* Updated Docker on applicable guests and verified container persistence and application recovery.
+* Upgraded Checkmk Community from 2.5.0p11 to 2.5.0p20 following a verified site backup and site migration.
+* Updated Pi-hole Core to 6.6 and FTL to 6.9; confirmed DNS resolution.
+* Updated the remote-access gateway software and checked the running service and connected peers.
+* Updated development tooling, including Node.js and Azure CLI, and verified the supporting application and database containers.
+* Validated Vaultwarden health, the metrics stack, PostgreSQL services, reverse proxy operation, and Home Assistant functionality after maintenance.
+
+**Recovery and validation**
+
+* Confirmed all ten guests were running after the Proxmox reboot.
+* Observed all twelve monitored hosts UP in Checkmk, with zero WARN, UNKNOWN, or CRIT services in the monitoring overview.
+* Confirmed the ZFS mirror was ONLINE, with zero read, write, checksum, or known data errors.
+* Removed five obsolete kernel packages across the hypervisor and three virtual machines while preserving working fallback kernels.
+* Confirmed recent backup archives for all ten guests; no independent restore test was completed as part of this record.
+
+**Operational findings and improvements**
+
+* Home Assistant required an extended but graceful shutdown. Its interface, update status, repairs, integrations, and entities passed the post-reboot checks.
+* A development database container required manual startup. Adjusted its Docker restart policy to `unless-stopped` to support future guest restarts.
+* Investigated recurring Pi-hole logrotate contention caused by overlapping scheduled rotations. Changed the systemd timer to 02:00 UTC and confirmed a successful scheduled run on November 21 (`status=0/SUCCESS`).
+* Identified two systemd mount-unit errors in the knowledge-backend container. PostgreSQL remained operational, but the mount issue was left for separate investigation rather than suppressed.
+* Confirmed the knowledge backend's database service, while the application API was not found deployed as an active service.
+* Retained a previous Checkmk application installation and appropriate kernel fallbacks for recovery.
+
+**Outcome:** Planned maintenance and the observed post-reboot validations succeeded without rollback. Checkmk scheduled downtime clearance and independent backup restore testing were not separately verified and remain administrative follow-up items.
+
 ### October 29, 2026
 
 **Completed full homelab patching and application recovery checks**
