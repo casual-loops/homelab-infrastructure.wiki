@@ -6,6 +6,60 @@ Entries focus on what changed, why it changed, and how the result was validated.
 
 ## 2026
 
+### December 14, 2026
+
+**Completed full homelab maintenance, storage optimization, and infrastructure reliability improvements**
+
+Maintained the Proxmox environment across one hypervisor, six active Linux containers, and four virtual machines. Extended the maintenance scope to include physical network equipment and externally hosted production infrastructure. Reviewed backup coverage, storage consumption, package transactions, and recovery options before performing disruptive maintenance.
+
+**Platform and service updates**
+
+* Updated Proxmox VE Manager to 9.3.1 and booted into the updated 7.0.14-34 kernel.
+* Applied supported Debian and Ubuntu OS updates across applicable infrastructure workloads.
+* Updated Docker Engine to 29.10.2 on applicable systems and verified container persistence and application recovery.
+* Upgraded Checkmk Community to 2.5.0p24 following a site backup and successful site migration.
+* Updated all ten internal Linux Checkmk agents from 2.5.0p11 to 2.5.0p24 through a staged deployment, preserving existing TLS registrations.
+* Updated Grafana to 13.0.15 and Prometheus to 3.13.7.
+* Updated Vaultwarden to 1.37.5 and validated application health and client synchronization.
+* Updated Certbot to 5.11.0 and completed a successful certificate renewal dry run.
+* Updated the remote-access gateway software and validated connectivity and access policies.
+* Updated development tooling, including Node.js, npm, and Azure CLI.
+* Completed Home Assistant maintenance and validated integrations, entities, and automations.
+* Confirmed router and network switch firmware compliance.
+* Applied operating system and Docker updates to externally hosted production infrastructure and confirmed application recovery following reboot.
+
+**Storage optimization**
+
+* Identified excessive ZFS storage consumption caused by redundant filesystem snapshots of backup archives.
+* Disabled automatic snapshot creation for the affected backup dataset and removed redundant snapshots after reviewing backup availability.
+* Reclaimed approximately 2.44 TiB of storage, reducing ZFS pool utilization from 48% to 14%.
+* Confirmed the backup archive inventory remained unchanged following snapshot removal.
+* Removed six unused virtual disk allocations.
+* Reclaimed approximately 8 GiB through Docker build cache cleanup across applicable workloads.
+* Retained existing ZFS pool feature flags to preserve recovery compatibility.
+
+**Recovery and validation**
+
+* Confirmed all ten guests were running following the coordinated Proxmox reboot.
+* Confirmed the ZFS mirror was ONLINE, with zero read, write, checksum, or known data errors.
+* Confirmed recent backup archives for all ten guests.
+* Verified that all configured Proxmox storage repositories remained active.
+* Confirmed no failed systemd units on the hypervisor or external production server.
+* Validated Checkmk agent communication, DNS resolution, reverse proxy operation, remote access, file services, password management, monitoring dashboards, database services, and Home Assistant functionality.
+* Confirmed external production application health through local and public HTTPS endpoints.
+
+**Operational findings and improvements**
+
+* Corrected a UPS monitoring communication and authentication issue by reviewing local service connectivity and establishing a dedicated monitoring identity.
+* Confirmed UPS telemetry and monitoring remained operational following the hypervisor reboot.
+* Reviewed snapshot retention policies and backup boundaries before making storage reclamation decisions.
+* Established a staged Checkmk agent maintenance approach using a representative pilot system before wider deployment.
+* Prepared updates to the hypervisor maintenance runbook and full environment maintenance playbook to incorporate storage optimization safeguards, UPS validation, monitoring agent deployment, and external infrastructure maintenance.
+* Retained appropriate application and kernel rollback options.
+* Preserved existing network configurations, access policies, and application publication boundaries.
+
+**Outcome:** Planned maintenance and post-maintenance functional validation succeeded without rollback or identified service regressions. Previously documented infrastructure improvement initiatives remain on the existing roadmap. Checkmk scheduled downtime clearance, independent backup restore testing, and controlled UPS shutdown testing were not separately verified.
+
 ### November 20, 2026
 
 **Completed full homelab operating-system, application, and hypervisor maintenance**
